@@ -34,9 +34,9 @@ scripts/test-protocol.sh
 python scripts/layout.py --check
 ```
 
-`keys.json` comes from the 49 matrix switches in the pinned V8 PCB. **ON** is mapped to the simulated ESP32 reset pin, as on the original schematic. **BOOT** is the separate programming switch. To compare the checked-in matrix against the upstream CAD, pass the downloaded [pinned board file](https://raw.githubusercontent.com/ThVerstappen/AI-Fx580VNX/34ed839c4199434b2c309551e688299fa98666de/Hardware/FX580_Main_EPD_LAYOUT_V8/FX580_Main_EPD_LAYOUT_V8.kicad_pcb) to `python scripts/layout.py --check --pcb path/to/board.kicad_pcb`.
+`keys.json` comes from the 49 matrix switches in the pinned V8 PCB. In Wokwi, **ON** uses GPIO7 to restart the demo when the button is released. **BOOT** is the separate programming switch. To compare the checked-in matrix against the upstream CAD, pass the downloaded [pinned board file](https://raw.githubusercontent.com/ThVerstappen/AI-Fx580VNX/34ed839c4199434b2c309551e688299fa98666de/Hardware/FX580_Main_EPD_LAYOUT_V8/FX580_Main_EPD_LAYOUT_V8.kicad_pcb) to `python scripts/layout.py --check --pcb path/to/board.kicad_pcb`.
 
-The host test checks the FIFO, all 49 distinct screen labels, press and release behavior, refresh timing, overflow, stuck-BUSY recovery, and reset. The included `evidence/` captures and transcript come from that test harness. The ESP32-S3 firmware compiled with ESP-IDF 5.4.2. A full Wokwi run remains unverified because the development environment lacked a Wokwi CLI token. See [sourcing and prototype costs](sourcing-and-costs.md) for the fabrication investigation.
+The host test checks the FIFO, all 49 distinct screen labels, press and release behavior, refresh timing, overflow, stuck-BUSY recovery, and reset. The included `evidence/` captures and transcript come from that test harness. The ESP32-S3 firmware compiled with ESP-IDF 5.4.2. In Wokwi for VS Code, the serial terminal and display showed **7**, **+**, **=**, and **M+**, and **ON / reset** returned the display to `READY`. The automated Wokwi CLI scenario requires a CLI token. See [sourcing and prototype costs](sourcing-and-costs.md) for the fabrication investigation.
 
 ## Model coverage
 

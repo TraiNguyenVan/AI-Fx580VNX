@@ -5,6 +5,7 @@
 #include "driver/i2c_master.h"
 #include "driver/spi_master.h"
 #include "esp_err.h"
+#include "esp_system.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
@@ -12,7 +13,7 @@
 #include <string.h>
 
 enum {
-    KP_INT = 5, KP_RST = 6, KP_SDA = 8, KP_SCL = 9,
+    KP_INT = 5, KP_RST = 6, ON_RESET = 7, KP_SDA = 8, KP_SCL = 9,
     EPD_CS = 10, EPD_DIN = 11, EPD_CLK = 12, EPD_DC = 13, EPD_RST = 14, EPD_BUSY = 21,
     IO_TIMEOUT_MS = 50, BUSY_TIMEOUT_MS = 500,
 };
@@ -88,7 +89,8 @@ static void setup(void)
         .mode = GPIO_MODE_OUTPUT,
     }));
     ESP_ERROR_CHECK(gpio_config(&(gpio_config_t){
-        .pin_bit_mask = 1ULL << KP_INT, .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE,
+        .pin_bit_mask = (1ULL << KP_INT) | (1ULL << ON_RESET),
+        .mode = GPIO_MODE_INPUT, .pull_up_en = GPIO_PULLUP_ENABLE,
     }));
     ESP_ERROR_CHECK(gpio_config(&(gpio_config_t){
         .pin_bit_mask = 1ULL << EPD_BUSY, .mode = GPIO_MODE_INPUT,
@@ -129,6 +131,12 @@ void app_main(void)
     }
     demo_show(&demo, "Ready");
     for (;;) {
+        if (!gpio_get_level(ON_RESET)) {
+            while (!gpio_get_level(ON_RESET)) {
+                vTaskDelay(pdMS_TO_TICKS(2));
+            }
+            esp_restart();
+        }
         if (!gpio_get_level(KP_INT) && !demo_read_keys(&demo)) {
             puts("KEYPAD I2C ERROR reading events");
             vTaskDelay(pdMS_TO_TICKS(100));

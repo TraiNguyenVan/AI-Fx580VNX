@@ -7,7 +7,10 @@
       "type": "board-esp32-s3-devkitc-1",
       "id": "cpu",
       "top": -30,
-      "left": -275
+      "left": -275,
+      "attrs": {
+        "serialInterface": "USB_SERIAL_JTAG"
+      }
     },
     {
       "type": "chip-tca8418",
@@ -637,7 +640,7 @@
     ],
     [
       "on:2.l",
-      "cpu:RST",
+      "cpu:7",
       "red",
       []
     ],
