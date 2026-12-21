@@ -1,0 +1,1245 @@
+{
+  "version": 1,
+  "author": "FX580 V8 simulation",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "cpu",
+      "top": -30,
+      "left": -275
+    },
+    {
+      "type": "chip-tca8418",
+      "id": "keypad",
+      "top": 190,
+      "left": -235
+    },
+    {
+      "type": "chip-epaper",
+      "id": "screen",
+      "top": -105,
+      "left": 110
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "on",
+      "top": 180,
+      "left": 410,
+      "attrs": {
+        "label": "ON / reset",
+        "color": "red",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "fault",
+      "top": -100,
+      "left": 340,
+      "attrs": {
+        "label": "Hold BUSY",
+        "color": "red",
+        "bounce": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw2",
+      "left": 346,
+      "top": 182,
+      "attrs": {
+        "label": "MENU",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw3",
+      "left": 290,
+      "top": 207,
+      "attrs": {
+        "label": "RIGHT",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw4",
+      "left": 236,
+      "top": 178,
+      "attrs": {
+        "label": "UP",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw5",
+      "left": 126,
+      "top": 183,
+      "attrs": {
+        "label": "ALPHA",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw6",
+      "left": 64,
+      "top": 183,
+      "attrs": {
+        "label": "SHIFT",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw7",
+      "left": 340,
+      "top": 250,
+      "attrs": {
+        "label": "INT",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw8",
+      "left": 236,
+      "top": 238,
+      "attrs": {
+        "label": "DOWN",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw9",
+      "left": 183,
+      "top": 207,
+      "attrs": {
+        "label": "LEFT",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw10",
+      "left": 134,
+      "top": 251,
+      "attrs": {
+        "label": "CALC",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw11",
+      "left": 64,
+      "top": 251,
+      "attrs": {
+        "label": "OPTN",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw12",
+      "left": 340,
+      "top": 300,
+      "attrs": {
+        "label": "LOG",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw13",
+      "left": 272,
+      "top": 300,
+      "attrs": {
+        "label": "POWN",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw14",
+      "left": 202,
+      "top": 300,
+      "attrs": {
+        "label": "POW2",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw15",
+      "left": 134,
+      "top": 300,
+      "attrs": {
+        "label": "SQRT",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw16",
+      "left": 66,
+      "top": 300,
+      "attrs": {
+        "label": "FRAC",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw17",
+      "left": 340,
+      "top": 349,
+      "attrs": {
+        "label": "COS",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw18",
+      "left": 272,
+      "top": 349,
+      "attrs": {
+        "label": "SIN",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw19",
+      "left": 202,
+      "top": 349,
+      "attrs": {
+        "label": "POW-1",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw20",
+      "left": 134,
+      "top": 349,
+      "attrs": {
+        "label": "DEG",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw21",
+      "left": 66,
+      "top": 350,
+      "attrs": {
+        "label": "MINUS",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw22",
+      "left": 340,
+      "top": 398,
+      "attrs": {
+        "label": "S-D",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw23",
+      "left": 273,
+      "top": 399,
+      "attrs": {
+        "label": ")",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw24",
+      "left": 202,
+      "top": 399,
+      "attrs": {
+        "label": "(",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw25",
+      "left": 135,
+      "top": 399,
+      "attrs": {
+        "label": "ENG",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw26",
+      "left": 66,
+      "top": 399,
+      "attrs": {
+        "label": "STO",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw27",
+      "left": 403,
+      "top": 457,
+      "attrs": {
+        "label": "AC",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw28",
+      "left": 320,
+      "top": 458,
+      "attrs": {
+        "label": "DEL",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw29",
+      "left": 237,
+      "top": 458,
+      "attrs": {
+        "label": "9",
+        "color": "blue",
+        "key": "9"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw30",
+      "left": 154,
+      "top": 458,
+      "attrs": {
+        "label": "8",
+        "color": "blue",
+        "key": "8"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw31",
+      "left": 72,
+      "top": 458,
+      "attrs": {
+        "label": "7",
+        "color": "blue",
+        "key": "7"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw32",
+      "left": 404,
+      "top": 517,
+      "attrs": {
+        "label": "/",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw33",
+      "left": 320,
+      "top": 517,
+      "attrs": {
+        "label": "*",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw34",
+      "left": 237,
+      "top": 517,
+      "attrs": {
+        "label": "6",
+        "color": "blue",
+        "key": "6"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw35",
+      "left": 154,
+      "top": 517,
+      "attrs": {
+        "label": "5",
+        "color": "blue",
+        "key": "5"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw36",
+      "left": 72,
+      "top": 517,
+      "attrs": {
+        "label": "4",
+        "color": "blue",
+        "key": "4"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw37",
+      "left": 404,
+      "top": 578,
+      "attrs": {
+        "label": "-",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw38",
+      "left": 320,
+      "top": 578,
+      "attrs": {
+        "label": "+",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw39",
+      "left": 237,
+      "top": 578,
+      "attrs": {
+        "label": "3",
+        "color": "blue",
+        "key": "3"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw40",
+      "left": 154,
+      "top": 578,
+      "attrs": {
+        "label": "2",
+        "color": "blue",
+        "key": "2"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw41",
+      "left": 72,
+      "top": 578,
+      "attrs": {
+        "label": "1",
+        "color": "blue",
+        "key": "1"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw42",
+      "left": 404,
+      "top": 638,
+      "attrs": {
+        "label": "=",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw43",
+      "left": 320,
+      "top": 638,
+      "attrs": {
+        "label": "ANS",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw44",
+      "left": 237,
+      "top": 638,
+      "attrs": {
+        "label": "X10N",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw45",
+      "left": 154,
+      "top": 638,
+      "attrs": {
+        "label": ".",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw46",
+      "left": 72,
+      "top": 638,
+      "attrs": {
+        "label": "0",
+        "color": "blue",
+        "key": "0"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw48",
+      "left": 404,
+      "top": 248,
+      "attrs": {
+        "label": "X",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw49",
+      "left": 405,
+      "top": 299,
+      "attrs": {
+        "label": "LN",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw50",
+      "left": 405,
+      "top": 348,
+      "attrs": {
+        "label": "TAN",
+        "color": "gray"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "sw51",
+      "left": 405,
+      "top": 398,
+      "attrs": {
+        "label": "M+",
+        "color": "gray"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "cpu:3V3.1",
+      "keypad:VCC",
+      "red",
+      []
+    ],
+    [
+      "cpu:GND.1",
+      "keypad:GND",
+      "black",
+      []
+    ],
+    [
+      "cpu:3V3.1",
+      "screen:VCC",
+      "red",
+      []
+    ],
+    [
+      "cpu:GND.1",
+      "screen:GND",
+      "black",
+      []
+    ],
+    [
+      "cpu:8",
+      "keypad:SDA",
+      "blue",
+      []
+    ],
+    [
+      "cpu:9",
+      "keypad:SCL",
+      "blue",
+      []
+    ],
+    [
+      "cpu:5",
+      "keypad:INT",
+      "blue",
+      []
+    ],
+    [
+      "cpu:6",
+      "keypad:RST",
+      "blue",
+      []
+    ],
+    [
+      "cpu:10",
+      "screen:CS",
+      "orange",
+      []
+    ],
+    [
+      "cpu:11",
+      "screen:DIN",
+      "orange",
+      []
+    ],
+    [
+      "cpu:12",
+      "screen:CLK",
+      "orange",
+      []
+    ],
+    [
+      "cpu:13",
+      "screen:DC",
+      "orange",
+      []
+    ],
+    [
+      "cpu:14",
+      "screen:RST",
+      "orange",
+      []
+    ],
+    [
+      "cpu:21",
+      "screen:BUSY",
+      "orange",
+      []
+    ],
+    [
+      "cpu:GND.1",
+      "on:1.l",
+      "black",
+      []
+    ],
+    [
+      "on:2.l",
+      "cpu:RST",
+      "red",
+      []
+    ],
+    [
+      "cpu:GND.1",
+      "fault:1.l",
+      "black",
+      []
+    ],
+    [
+      "fault:2.l",
+      "screen:FAULT",
+      "red",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw2:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C8",
+      "sw2:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw3:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C8",
+      "sw3:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw4:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C8",
+      "sw4:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw5:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C8",
+      "sw5:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw6:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C8",
+      "sw6:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw7:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C7",
+      "sw7:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw8:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C7",
+      "sw8:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw9:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C7",
+      "sw9:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw10:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C7",
+      "sw10:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw11:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C7",
+      "sw11:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw12:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C6",
+      "sw12:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw13:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C6",
+      "sw13:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw14:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C6",
+      "sw14:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw15:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C6",
+      "sw15:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw16:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C6",
+      "sw16:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw17:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C5",
+      "sw17:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw18:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C5",
+      "sw18:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw19:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C5",
+      "sw19:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw20:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C5",
+      "sw20:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw21:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C5",
+      "sw21:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw22:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C4",
+      "sw22:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw23:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C4",
+      "sw23:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw24:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C4",
+      "sw24:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw25:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C4",
+      "sw25:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw26:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C4",
+      "sw26:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw27:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C3",
+      "sw27:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw28:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C3",
+      "sw28:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw29:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C3",
+      "sw29:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw30:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C3",
+      "sw30:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw31:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C3",
+      "sw31:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw32:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C2",
+      "sw32:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw33:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C2",
+      "sw33:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw34:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C2",
+      "sw34:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw35:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C2",
+      "sw35:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw36:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C2",
+      "sw36:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw37:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C1",
+      "sw37:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw38:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C1",
+      "sw38:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw39:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C1",
+      "sw39:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw40:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C1",
+      "sw40:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw41:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C1",
+      "sw41:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R0",
+      "sw42:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C0",
+      "sw42:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R1",
+      "sw43:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C0",
+      "sw43:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R2",
+      "sw44:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C0",
+      "sw44:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R3",
+      "sw45:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C0",
+      "sw45:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R4",
+      "sw46:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C0",
+      "sw46:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R5",
+      "sw48:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C7",
+      "sw48:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R5",
+      "sw49:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C6",
+      "sw49:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R5",
+      "sw50:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C5",
+      "sw50:2.l",
+      "purple",
+      []
+    ],
+    [
+      "keypad:R5",
+      "sw51:1.l",
+      "green",
+      []
+    ],
+    [
+      "keypad:C4",
+      "sw51:2.l",
+      "purple",
+      []
+    ]
+  ]
+}

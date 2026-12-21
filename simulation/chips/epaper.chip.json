@@ -1,0 +1,6 @@
+{
+  "name": "2.13 inch e-paper",
+  "author": "FX580 V8 simulation",
+  "pins": ["VCC", "GND", "CS", "DIN", "CLK", "DC", "RST", "BUSY", "FAULT"],
+  "display": {"width": 122, "height": 250}
+}

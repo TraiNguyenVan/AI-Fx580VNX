@@ -1,0 +1,106 @@
+name: V8 keypad to e-paper
+version: 1
+steps:
+  - wait-serial: 'DISPLAY Ready'
+  - take-screenshot:
+      part-id: screen
+      save-to: build/wokwi-ready.png
+  - set-control:
+      part-id: sw31
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw31
+      name: pressed
+      value: 0
+  - wait-serial: 'KEY 7 [44]'
+  - wait-serial: 'DISPLAY 7'
+  - set-control:
+      part-id: sw38
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw38
+      name: pressed
+      value: 0
+  - wait-serial: 'KEY + [12]'
+  - wait-serial: 'DISPLAY +'
+  - set-control:
+      part-id: sw42
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw42
+      name: pressed
+      value: 0
+  - wait-serial: 'KEY = [1]'
+  - wait-serial: 'DISPLAY ='
+  - set-control:
+      part-id: sw6
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw6
+      name: pressed
+      value: 0
+  - wait-serial: 'KEY SHIFT [49]'
+  - wait-serial: 'DISPLAY SHIFT'
+  - set-control:
+      part-id: sw51
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw51
+      name: pressed
+      value: 0
+  - wait-serial: 'KEY M+ [55]'
+  - wait-serial: 'DISPLAY M+'
+  - take-screenshot:
+      part-id: screen
+      save-to: build/wokwi-key-m-plus.png
+  - set-control:
+      part-id: fault
+      name: pressed
+      value: 1
+  - set-control:
+      part-id: sw31
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw31
+      name: pressed
+      value: 0
+  - wait-serial: 'DISPLAY ERROR 7'
+  - set-control:
+      part-id: fault
+      name: pressed
+      value: 0
+  - set-control:
+      part-id: sw42
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: sw42
+      name: pressed
+      value: 0
+  - wait-serial: 'DISPLAY ='
+  - take-screenshot:
+      part-id: screen
+      save-to: build/wokwi-recovered.png
+  - set-control:
+      part-id: on
+      name: pressed
+      value: 1
+  - delay: 25ms
+  - set-control:
+      part-id: on
+      name: pressed
+      value: 0
+  - wait-serial: 'DISPLAY Ready'

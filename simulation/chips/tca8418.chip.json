@@ -1,0 +1,7 @@
+{
+  "name": "TCA8418",
+  "author": "FX580 V8 simulation",
+  "pins": ["VCC", "GND", "SDA", "SCL", "INT", "RST",
+           "R0", "R1", "R2", "R3", "R4", "R5",
+           "C0", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8"]
+}

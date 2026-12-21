@@ -9,3 +9,8 @@ Bo mạch thay thế cho Casio fx-580VN X (ESP32-S3, TCA8418, e-paper 2,13", USB
 - `HUONG_DAN_SETUP_MURATA_FX580_V8/` — hướng dẫn đặt PCB/stencil.
 
 Giới hạn: ERC/DRC = 0 nhưng chưa thử USB/ESD trên bo thật; toàn tuyến 90 Ω chưa được chứng minh. Chưa có firmware hoàn chỉnh. Các phiên bản V2–V7, trial và dữ liệu trung gian không đưa lên.
+
+## Mô phỏng và chi phí làm bo mẫu
+
+- [Mô phỏng đường tín hiệu bàn phím → ESP32-S3 → màn hình e-paper](simulation/README.md)
+- [Ghi chú kiểm thử, linh kiện và báo giá tại Việt Nam](simulation/sourcing-and-costs.md)

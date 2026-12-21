@@ -1,0 +1,25 @@
+#ifndef FX580_PROTOCOL_H
+#define FX580_PROTOCOL_H
+
+enum {
+    TCA_ADDRESS = 0x34,
+    TCA_CFG = 0x01,
+    TCA_INT_STAT = 0x02,
+    TCA_EVENT_COUNT = 0x03,
+    TCA_EVENT_A = 0x04,
+    TCA_KP_GPIO1 = 0x1d,
+    TCA_KP_GPIO2 = 0x1e,
+    TCA_KP_GPIO3 = 0x1f,
+    TCA_KEY_INT = 0x01,
+    TCA_OVERFLOW_INT = 0x08,
+    TCA_PRESS = 0x80,
+    TCA_FIFO_SIZE = 10,
+    KEYPAD_ROWS = 6,
+    KEYPAD_COLS = 9,
+    EPD_WIDTH = 122,
+    EPD_HEIGHT = 250,
+    EPD_STRIDE = (EPD_WIDTH + 7) / 8,
+    EPD_BYTES = EPD_STRIDE * EPD_HEIGHT,
+};
+
+#endif

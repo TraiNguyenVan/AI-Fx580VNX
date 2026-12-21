@@ -1,0 +1,12 @@
+[wokwi]
+version = 1
+firmware = 'build/flasher_args.json'
+elf = 'build/fx580_sim.elf'
+
+[[chip]]
+name = 'tca8418'
+binary = 'chips/tca8418.chip.wasm'
+
+[[chip]]
+name = 'epaper'
+binary = 'chips/epaper.chip.wasm'
